@@ -8,6 +8,7 @@ Ngày xác minh: **11/12/2026**, môi trường Windows, JDK Temurin 25 biên d�
 - **10 tests, 0 failures, 0 errors, 0 skipped**: JUnit + Tomcat embedded 10.1.63 + Jasper + H2 2.3.232 ở chế độ MySQL.
 - Đã kiểm tra bộ lọc, phân trang, chi tiết; đăng ký, email trùng, đăng nhập, đăng xuất; CSRF, user vào admin, giả mạo role; CRUD phòng, quyền chủ tin, validation; phê duyệt và ẩn / từ chối; lưu phòng; khóa / đổi quyền có hiệu lực ở request tiếp theo; hash và SQL injection; escape nội dung HTML.
 - Đã phát hiện và sửa lỗi UTF-8 của JSP include, cùng lỗi nạp JDBC driver khi WAR chạy qua classloader riêng của Tomcat.
+- **GitHub Actions trên Ubuntu / Temurin Java 17: SUCCESS**, chạy `mvn --batch-mode clean verify` và upload WAR. [Lượt kiểm tra 48764727253](https://github.com/dieuhoale6406-code/tro-gan-jsp-servlet/actions/runs/48764727253), source commit `4054272` (các thay đổi sau đó chỉ là tài liệu).
 
 ## SQL và triển khai WAR
 
