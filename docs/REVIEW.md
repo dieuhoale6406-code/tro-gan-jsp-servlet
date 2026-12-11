@@ -4,9 +4,9 @@ Mỗi người phụ trách **12 điểm công việc, tương đương 1/3 kh�
 
 | Thành viên | Phần chính | 4 điểm nghiệp vụ | 4 điểm xử lý / dữ liệu | 4 điểm giao diện / kiểm tra |
 |---|---|---|---|---|
-| Lê Thị Diệu Hòa | Tìm kiếm và xem phòng | Bộ lọc, sắp xếp, phân trang, chi tiết | Search, truy vấn danh mục, chỉ mục tìm kiếm | Trang chủ, thẻ phòng, responsive, test tìm kiếm / XSS |
-| Võ Văn Hiếu | Tài khoản và phân quyền | Đăng ký, đăng nhập, đăng xuất | UserDao, hash mật khẩu, session, CSRF, kiểm tra quyền | Form tài khoản, test quyền và đăng nhập, hướng dẫn cài đặt |
-| Văn Ngọc Như Ý | Tin đăng và quản trị | CRUD tin, duyệt / ẩn / từ chối, lưu phòng | RoomService, kiểm tra chủ sở hữu, giao dịch quyền admin | Trang quản lý / form tin, SQL mẫu, test CRUD và quản trị |
+| Võ Văn Hiếu — 102240243 | Tài khoản và phân quyền | Đăng ký, đăng nhập, đăng xuất | UserDao, hash mật khẩu, session, CSRF, kiểm tra quyền | Form tài khoản, test quyền và đăng nhập, hướng dẫn cài đặt |
+| Lê Thị Diệu Hòa — 102240244 | Tìm kiếm và xem phòng | Bộ lọc, sắp xếp, phân trang, chi tiết | Search, truy vấn danh mục, chỉ mục tìm kiếm | Trang chủ, thẻ phòng, responsive, test tìm kiếm / XSS |
+| Văn Ngọc Như Ý — 102240293 | Tin đăng và quản trị | CRUD tin, duyệt / ẩn / từ chối, lưu phòng | RoomService, kiểm tra chủ sở hữu, giao dịch quyền admin | Trang quản lý / form tin, SQL mẫu, test CRUD và quản trị |
 
 ## Lê Thị Diệu Hòa
 
@@ -53,5 +53,5 @@ Mỗi người đọc phần của mình, thử các kịch bản, để lại n
 
 1. Cả nhóm chạy `mvn clean package`, cùng thực hiện kịch bản demo.
 2. Mỗi người xác nhận lại phần việc thực tế; chỉnh tỷ lệ trong DOCX nếu khác kế hoạch.
-3. Bổ sung MSSV, lớp và thông tin giảng viên nếu biểu mẫu môn học yêu cầu (hiện chưa được cung cấp).
+3. Kiểm tra thông tin bìa đã được bổ sung: MSSV, lớp học phần 24.Nh13 và giảng viên theo mẫu báo cáo.
 4. Nộp source, SQL và DOCX; không nộp `.m2`, `.runtime`, tài khoản cá nhân hoặc mật khẩu DB thật.

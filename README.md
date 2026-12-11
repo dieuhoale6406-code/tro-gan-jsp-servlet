@@ -2,7 +2,7 @@
 
 Website tìm kiếm nhà trọ tại Đà Nẵng, bài tập lớn **JSP–Servlet theo MVC**.
 
-Nhóm: **Lê Thị Diệu Hòa**, **Võ Văn Hiếu**, **Văn Ngọc Như Ý**.
+Lớp học phần: **24.Nh13**. Thành viên theo thứ tự MSSV: **Võ Văn Hiếu — 102240243**, **Lê Thị Diệu Hòa — 102240244**, **Văn Ngọc Như Ý — 102240293**.
 
 ## Chạy chương trình
 

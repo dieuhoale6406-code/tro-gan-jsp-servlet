@@ -8,3 +8,4 @@
 /docs/rendered/
 __pycache__/
 *.py[cod]
+~$*.docx

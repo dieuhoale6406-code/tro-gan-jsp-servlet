@@ -26,8 +26,10 @@ Ngày xác minh: **11/12/2026**, môi trường Windows, JDK Temurin 25 biên d�
 
 ## Tài liệu
 
-- DOCX 6 trang; render bằng Microsoft Word sang PDF nội bộ và kiểm tra từng trang: không thấy cắt chữ, chồng nội dung hoặc bảng tràn lề.
-- Có mô tả chức năng, ma trận quyền, MVC, cơ sở dữ liệu, cài đặt, phân công 12 điểm/người và hướng dẫn nghiệm thu. File PDF/ảnh render không phải hồ sơ nộp và không đưa vào repo.
+- DOCX đã được làm lại theo mẫu báo cáo môn Công nghệ Web do nhóm cung cấp: A4, trang bìa có logo/khung, header/footer, mục lục tự động và danh mục hình. Render bằng Microsoft Word sang PDF nội bộ để kiểm tra từng trang.
+- Báo cáo có 32 trang, 18 hình (sơ đồ ERD/MVC và ảnh giao diện thực tế), 9 bảng; gồm lời mở đầu, phân công, giới thiệu, phân tích thiết kế, triển khai/kết quả, kiểm thử, kết luận và tài liệu tham khảo.
+- Thành viên xếp theo MSSV: Võ Văn Hiếu 102240243, Lê Thị Diệu Hòa 102240244, Văn Ngọc Như Ý 102240293. Lớp học phần 24.Nh13 theo mẫu; phân công 12 điểm/người.
+- Mục lục/danh mục hình được cập nhật trong Word; kiểm tra không còn tên nhóm, đề tài hoặc số liệu phim của báo cáo mẫu. File mẫu gốc không bị chỉnh sửa. PDF/ảnh render nội bộ không đưa vào repo.
 
 ## Giới hạn đã ghi rõ
 
