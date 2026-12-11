@@ -39,9 +39,16 @@ public final class Validation {
     return s;
   }
 
+  public static String escapeLike(String raw) {
+    if (raw == null || raw.isEmpty()) return "";
+    return raw.replace("!", "!!").replace("%", "!%").replace("_", "!_");
+  }
+
   public static long id(HttpServletRequest r) {
     try {
-      long id = Long.parseLong(r.getParameter("id"));
+      String raw = r.getParameter("id");
+      if (raw == null) throw new NumberFormatException();
+      long id = Long.parseLong(raw.trim());
       if (id < 1) throw new NumberFormatException();
       return id;
     } catch (RuntimeException e) {
@@ -57,16 +64,20 @@ public final class Validation {
     if (!Set.of("Phòng trọ", "Căn hộ mini", "Ở ghép").contains(type))
       throw new IllegalArgumentException("Loại phòng không hợp lệ.");
     try {
-      long district = Long.parseLong(r.getParameter("districtId"));
+      String rawDistrict = r.getParameter("districtId");
+      String rawPrice = r.getParameter("price");
+      String rawArea = r.getParameter("area");
+      if (rawDistrict == null || rawPrice == null || rawArea == null)
+        throw new NumberFormatException();
+      long district = Long.parseLong(rawDistrict.trim());
       if (district < 1) throw new NumberFormatException();
-      BigDecimal price = new BigDecimal(r.getParameter("price")),
-          area = new BigDecimal(r.getParameter("area"));
+      BigDecimal price = new BigDecimal(rawPrice.trim()), area = new BigDecimal(rawArea.trim());
       if (price.compareTo(new BigDecimal("100000")) < 0
           || price.compareTo(new BigDecimal("100000000")) > 0
+          || price.stripTrailingZeros().scale() > 0
           || area.compareTo(BigDecimal.ONE) < 0
           || area.compareTo(new BigDecimal("1000")) > 0
-          || price.scale() > 2
-          || area.scale() > 2) throw new NumberFormatException();
+          || area.stripTrailingZeros().scale() > 1) throw new NumberFormatException();
       return new Room(
           id,
           owner,
@@ -75,8 +86,8 @@ public final class Validation {
           address,
           district,
           "",
-          price,
-          area,
+          price.setScale(0),
+          area.stripTrailingZeros(),
           type,
           "on".equals(r.getParameter("available")),
           "PENDING",
@@ -85,8 +96,8 @@ public final class Validation {
           "");
     } catch (RuntimeException e) {
       throw new IllegalArgumentException(
-          "Giá phải từ 100.000 đến 100.000.000 đồng; diện tích từ 1 đến 1.000 m²; khu vực phải hợp"
-              + " lệ.");
+          "Giá phải là số nguyên từ 100.000 đến 100.000.000 đồng; diện tích từ 1 đến 1.000 m² (tối"
+              + " đa 1 chữ số thập phân); khu vực phải hợp lệ.");
     }
   }
 }

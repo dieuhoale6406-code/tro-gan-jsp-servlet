@@ -43,6 +43,10 @@ public record Search(
     return n;
   }
 
+  public Search withPage(int newPage) {
+    return new Search(q, district, min, max, area, type, sort, Math.max(1, newPage));
+  }
+
   private static String value(HttpServletRequest r, String key) {
     String s = r.getParameter(key);
     return s == null ? "" : s.trim();

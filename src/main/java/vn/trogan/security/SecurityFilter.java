@@ -76,11 +76,25 @@ public class SecurityFilter implements Filter {
         session.removeAttribute("flash");
       }
       chain.doFilter(r, p);
+    } catch (ServletException e) {
+      if (isDatabaseError(e)) {
+        r.getServletContext().log("Database request failed", e);
+        p.sendError(503);
+      } else {
+        throw e;
+      }
     } catch (java.sql.SQLException e) {
       r.getServletContext().log("Database request failed", e);
       p.sendError(503);
     } catch (SecurityException e) {
       p.sendError(403);
     }
+  }
+
+  public static boolean isDatabaseError(Throwable t) {
+    for (Throwable cur = t; cur != null; cur = cur.getCause()) {
+      if (cur instanceof java.sql.SQLException) return true;
+    }
+    return false;
   }
 }

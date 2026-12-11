@@ -21,7 +21,15 @@ public class AccountServlet extends HttpServlet {
           Web.view(r, p, "mine");
         }
         case "/new" -> form(r, p, null);
-        case "/edit" -> form(r, p, service.editable(Validation.id(r), Web.user(r)));
+        case "/edit" -> {
+          Room editable = service.editable(Validation.id(r), Web.user(r));
+          User actor = Web.user(r);
+          r.setAttribute(
+              "adminFlow",
+              actor.isAdmin()
+                  && (editable.ownerId() != actor.id() || "admin".equals(r.getParameter("from"))));
+          form(r, p, editable);
+        }
         case "/favorites" -> {
           r.setAttribute("rooms", rooms.favorites(Web.user(r).id()));
           Web.view(r, p, "favorites");
@@ -50,16 +58,31 @@ public class AccountServlet extends HttpServlet {
         case "/save" -> {
           String raw = r.getParameter("id");
           long id = raw == null || raw.isEmpty() ? 0 : Validation.id(r);
-          service.save(Validation.room(r, id, Web.user(r).id()), Web.user(r));
-          Web.redirect(
-              r,
-              p,
-              "/account/rooms",
-              "Đã lưu tin. Nội dung cần được admin duyệt trước khi hiển thị công khai.");
+          User actor = Web.user(r);
+          boolean adminFlow =
+              actor.isAdmin()
+                  && (id != 0
+                      && ("admin".equals(r.getParameter("from"))
+                          || rooms.find(id) != null && rooms.find(id).ownerId() != actor.id()));
+          service.save(Validation.room(r, id, actor.id()), actor);
+          if (adminFlow) {
+            Web.redirect(r, p, "/admin/rooms", "Đã cập nhật tin đăng.");
+          } else {
+            Web.redirect(
+                r,
+                p,
+                "/account/rooms",
+                "Đã lưu tin. Nội dung cần được admin duyệt trước khi hiển thị công khai.");
+          }
         }
         case "/delete" -> {
-          rooms.delete(Validation.id(r), Web.user(r));
-          Web.redirect(r, p, "/account/rooms", "Đã xóa tin đăng.");
+          User actor = Web.user(r);
+          rooms.delete(Validation.id(r), actor);
+          String target =
+              actor.isAdmin() && "admin".equals(r.getParameter("from"))
+                  ? "/admin/rooms"
+                  : "/account/rooms";
+          Web.redirect(r, p, target, "Đã xóa tin đăng.");
         }
         case "/favorite" -> {
           long id = Validation.id(r);
@@ -77,6 +100,9 @@ public class AccountServlet extends HttpServlet {
       if (action.equals("/save")) {
         try {
           r.setAttribute("submitted", true);
+          r.setAttribute(
+              "adminFlow",
+              Web.user(r).isAdmin() && "admin".equals(r.getParameter("from")));
           form(r, p, null);
         } catch (SQLException ex) {
           throw new ServletException(ex);

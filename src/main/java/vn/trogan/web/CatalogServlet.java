@@ -30,10 +30,12 @@ public class CatalogServlet extends HttpServlet {
       }
       Search search = Search.from(r);
       int total = rooms.count(search);
-      r.setAttribute("rooms", rooms.search(search));
+      int pages = Math.max(1, (total + RoomDao.PAGE_SIZE - 1) / RoomDao.PAGE_SIZE);
+      Search effective = search.page() > pages ? search.withPage(pages) : search;
+      r.setAttribute("rooms", rooms.search(effective));
       r.setAttribute("total", total);
-      r.setAttribute("pages", Math.max(1, (total + RoomDao.PAGE_SIZE - 1) / RoomDao.PAGE_SIZE));
-      r.setAttribute("page", search.page());
+      r.setAttribute("pages", pages);
+      r.setAttribute("page", effective.page());
       r.setAttribute("districts", rooms.districts());
       Web.view(r, p, "home");
     } catch (IllegalArgumentException e) {

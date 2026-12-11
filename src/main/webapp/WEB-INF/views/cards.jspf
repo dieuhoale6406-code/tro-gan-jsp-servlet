@@ -1,24 +1,29 @@
 <div class="room-grid">
 <c:forEach items="${rooms}" var="room">
-<article class="room-card"><a class="room-visual" href="${ctx}/room?id=${room.id}" tabindex="-1" aria-hidden="true"><img src="${ctx}/assets/room.svg" alt="" width="480" height="240" loading="lazy"><span class="visual-note">Sơ đồ minh họa</span></a>
-<div class="card-body">
-<div class="meta"><span><c:out value="${room.type}"/></span><span><c:out value="${room.district}"/></span>
-</div>
-<h2><a href="${ctx}/room?id=${room.id}"><c:out value="${room.title}"/></a>
-</h2>
-<p class="price"><fmt:formatNumber value="${room.price}" maxFractionDigits="0"/> <small>đ / tháng</small>
-</p>
-<p class="address"><c:out value="${room.address}"/>
-</p>
-<div class="card-bottom"><span><fmt:formatNumber value="${room.area}" maxFractionDigits="1"/> m²</span><span class="badge ${room.available ? 'green' : ''}">${room.available ? 'Còn phòng' : 'Đã cho thuê'}</span>
-</div>
-</div>
-</article>
+  <article class="room-card">
+    <a class="room-visual" href="${ctx}/room?id=${room.id}" tabindex="-1" aria-hidden="true">
+      <img src="${ctx}${room.imagePath}" alt="" width="480" height="270" loading="lazy">
+      <span class="district-chip"><c:out value="${room.district}"/></span>
+    </a>
+    <div class="card-body">
+      <div class="meta">
+        <span><c:out value="${room.type}"/> · <fmt:formatNumber value="${room.area}" maxFractionDigits="1"/> m²</span>
+        <span class="badge ${room.available ? 'green' : 'muted-badge'}">${room.available ? 'Còn phòng' : 'Đã cho thuê'}</span>
+      </div>
+      <h2><a href="${ctx}/room?id=${room.id}"><c:out value="${room.title}"/></a></h2>
+      <p class="address"><c:out value="${room.address}"/></p>
+      <div class="card-bottom">
+        <p class="price"><fmt:formatNumber value="${room.price}" maxFractionDigits="0"/> <small>đ/tháng</small></p>
+        <a class="detail-link" href="${ctx}/room?id=${room.id}">Chi tiết →</a>
+      </div>
+    </div>
+  </article>
 </c:forEach>
 </div>
 <c:if test="${empty rooms}">
-<div class="empty">
-<h2>Chưa có phòng phù hợp</h2>
-<p>Thử thay đổi bộ lọc hoặc quay lại sau khi có tin mới.</p><a class="button secondary" href="${ctx}/rooms">Xem tất cả phòng</a>
-</div>
+  <div class="empty">
+    <h2>Chưa có phòng phù hợp</h2>
+    <p>Thử thay đổi bộ lọc hoặc xem toàn bộ danh sách phòng hiện có.</p>
+    <a class="button secondary" href="${ctx}/rooms">Xem tất cả phòng</a>
+  </div>
 </c:if>

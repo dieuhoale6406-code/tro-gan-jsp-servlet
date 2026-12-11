@@ -4,6 +4,7 @@ import java.sql.*;
 import java.util.*;
 import vn.trogan.config.Database;
 import vn.trogan.model.*;
+import vn.trogan.service.Validation;
 
 public class RoomDao {
   public static final int PAGE_SIZE = 6;
@@ -62,8 +63,10 @@ public class RoomDao {
     StringBuilder sql = new StringBuilder(" WHERE r.status='APPROVED' AND u.active=TRUE");
     if (!f.q().isEmpty()) {
       sql.append(
-          " AND (LOWER(r.title) LIKE ? OR LOWER(r.address) LIKE ? OR LOWER(r.description) LIKE ?)");
-      for (int i = 0; i < 3; i++) params.add("%" + f.q().toLowerCase(Locale.ROOT) + "%");
+          " AND (LOWER(r.title) LIKE ? ESCAPE '!' OR LOWER(r.address) LIKE ? ESCAPE '!' OR"
+              + " LOWER(r.description) LIKE ? ESCAPE '!')");
+      String pattern = "%" + Validation.escapeLike(f.q().toLowerCase(Locale.ROOT)) + "%";
+      for (int i = 0; i < 3; i++) params.add(pattern);
     }
     if (f.district() > 0) {
       sql.append(" AND r.district_id=?");
@@ -132,8 +135,11 @@ public class RoomDao {
   }
 
   public List<Room> admin(String q, String status) throws SQLException {
-    List<Object> params = new ArrayList<>(List.of("%" + q.toLowerCase(Locale.ROOT) + "%"));
-    String where = " WHERE LOWER(r.title) LIKE ?";
+    String pattern = "%" + Validation.escapeLike(q.toLowerCase(Locale.ROOT)) + "%";
+    List<Object> params = new ArrayList<>(List.of(pattern, pattern, pattern));
+    String where =
+        " WHERE (LOWER(r.title) LIKE ? ESCAPE '!' OR LOWER(r.address) LIKE ? ESCAPE '!' OR"
+            + " LOWER(u.name) LIKE ? ESCAPE '!')";
     if (!status.isEmpty()) {
       where += " AND r.status=?";
       params.add(status);
@@ -148,7 +154,8 @@ public class RoomDao {
                   + " rooms(title,description,address,district_id,price,area,type,available,owner_id,status)"
                   + " VALUES(?,?,?,?,?,?,?,?,?,'PENDING')"
             : "UPDATE rooms SET"
-                  + " title=?,description=?,address=?,district_id=?,price=?,area=?,type=?,available=?,status='PENDING'"
+                  + " title=?,description=?,address=?,district_id=?,price=?,area=?,type=?,available=?"
+                  + (actor.isAdmin() ? "" : ",status='PENDING'")
                   + " WHERE id=?"
                 + (actor.isAdmin() ? "" : " AND owner_id=?");
     try (Connection c = Database.open();
@@ -215,6 +222,11 @@ public class RoomDao {
   }
 
   public void favorite(long user, long room, boolean save) throws SQLException {
+    if (save) {
+      Room target = find(room);
+      if (target == null || !isPublic(target))
+        throw new IllegalArgumentException("Chỉ có thể lưu các tin đã được duyệt.");
+    }
     String sql =
         save
             ? "INSERT INTO favorites(user_id,room_id) SELECT ?,r.id FROM rooms r JOIN users u ON"

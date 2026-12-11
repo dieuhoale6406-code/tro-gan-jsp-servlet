@@ -11,7 +11,7 @@
   <servlet-mapping><servlet-name>account</servlet-name><url-pattern>/account/*</url-pattern></servlet-mapping>
   <servlet><servlet-name>admin</servlet-name><servlet-class>vn.trogan.web.AdminServlet</servlet-class></servlet>
   <servlet-mapping><servlet-name>admin</servlet-name><url-pattern>/admin/*</url-pattern></servlet-mapping>
-  <session-config><session-timeout>30</session-timeout><cookie-config><http-only>true</http-only></cookie-config><tracking-mode>COOKIE</tracking-mode></session-config>
+  <session-config><session-timeout>30</session-timeout><cookie-config><http-only>true</http-only><attribute><attribute-name>SameSite</attribute-name><attribute-value>Lax</attribute-value></attribute></cookie-config><tracking-mode>COOKIE</tracking-mode></session-config>
   <welcome-file-list><welcome-file>index.jsp</welcome-file></welcome-file-list>
   <jsp-config><jsp-property-group><url-pattern>*.jsp</url-pattern><url-pattern>*.jspf</url-pattern><page-encoding>UTF-8</page-encoding><default-content-type>text/html; charset=UTF-8</default-content-type></jsp-property-group></jsp-config>
   <error-page><error-code>400</error-code><location>/WEB-INF/views/error.jsp</location></error-page>

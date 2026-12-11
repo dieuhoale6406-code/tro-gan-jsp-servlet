@@ -5,6 +5,7 @@ import java.util.*;
 import vn.trogan.config.Database;
 import vn.trogan.model.User;
 import vn.trogan.security.Passwords;
+import vn.trogan.service.Validation;
 
 public class UserDao {
   private User map(ResultSet r) throws SQLException {
@@ -67,10 +68,13 @@ public class UserDao {
     try (Connection c = Database.open();
         PreparedStatement s =
             c.prepareStatement(
-                "SELECT id,name,email,phone,role,active FROM users WHERE LOWER(name) LIKE ? OR"
-                    + " LOWER(email) LIKE ? ORDER BY id DESC")) {
-      s.setString(1, "%" + query.toLowerCase(Locale.ROOT) + "%");
-      s.setString(2, "%" + query.toLowerCase(Locale.ROOT) + "%");
+                "SELECT id,name,email,phone,role,active FROM users WHERE LOWER(name) LIKE ? ESCAPE"
+                    + " '!' OR LOWER(email) LIKE ? ESCAPE '!' OR phone LIKE ? ESCAPE '!'"
+                    + " ORDER BY id DESC")) {
+      String pattern = "%" + Validation.escapeLike(query.toLowerCase(Locale.ROOT)) + "%";
+      s.setString(1, pattern);
+      s.setString(2, pattern);
+      s.setString(3, pattern);
       try (ResultSet r = s.executeQuery()) {
         List<User> list = new ArrayList<>();
         while (r.next()) list.add(map(r));

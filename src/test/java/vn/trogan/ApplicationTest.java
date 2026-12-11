@@ -89,7 +89,7 @@ class ApplicationTest {
     assertEquals(200, home.statusCode(), home.body());
     assertTrue(home.body().contains("8 kết quả"), home.body());
     assertTrue(home.body().contains("Phòng đang được đăng"), home.body());
-    assertFalse(home.body().contains("Phòng mẫu đang chờ admin duyệt"));
+    assertFalse(home.body().contains("Phòng tầng 2 có cửa sổ thoáng Hòa Khánh"));
     var filter =
         get(
             guest,
@@ -320,5 +320,136 @@ class ApplicationTest {
     assertEquals(302, get(c, "/account/rooms").statusCode());
     assertEquals(404, get(guest, "/unknown").statusCode());
     assertEquals(404, get(guest, "/WEB-INF/views/admin.jsp").statusCode());
+  }
+
+  @Test
+  @Order(11)
+  void pendingRoomCannotBeFavoritedAndHidesSaveButton() throws Exception {
+    var binhFresh = login("binh@trogan.local", "User@123");
+    var detail = get(binhFresh, "/room?id=9");
+    assertEquals(200, detail.statusCode(), detail.body());
+    assertFalse(detail.body().contains("Lưu phòng này"), detail.body());
+    assertEquals(
+        400,
+        post(
+                binhFresh,
+                "/account/favorite",
+                Map.of("csrf", authToken(binhFresh), "id", "9", "operation", "save"))
+            .statusCode());
+    assertFalse(new RoomDao().favoriteIds(3).contains(9L));
+  }
+
+  @Test
+  @Order(12)
+  void editFormFormatsNumbersCleanlyAndValidatesDecimalAndTrim() throws Exception {
+    var edit = get(an, "/account/edit?id=1");
+    assertEquals(200, edit.statusCode(), edit.body());
+    assertTrue(edit.body().contains("value=\"2400000\""), edit.body());
+    assertFalse(edit.body().contains("value=\"2400000.00\""), edit.body());
+    assertTrue(edit.body().contains("value=\"24\""), edit.body());
+    assertFalse(edit.body().contains("value=\"24.00\""), edit.body());
+
+    var decimalVnd = roomFields(an);
+    decimalVnd.put("price", "2500000.55");
+    assertEquals(400, post(an, "/account/save", decimalVnd).statusCode());
+
+    var trimmed = roomFields(an);
+    trimmed.put("title", "Phòng kiểm thử cắt khoảng trắng");
+    trimmed.put("price", " 2500000 ");
+    trimmed.put("area", " 25.5 ");
+    assertEquals(302, post(an, "/account/save", trimmed).statusCode());
+    long id = new RoomDao().owned(2).get(0).id();
+    var createdEdit = get(an, "/account/edit?id=" + id);
+    assertTrue(createdEdit.body().contains("value=\"2500000\""), createdEdit.body());
+    assertTrue(createdEdit.body().contains("value=\"25.5\""), createdEdit.body());
+    assertEquals(
+        302,
+        post(an, "/account/delete", Map.of("csrf", authToken(an), "id", "" + id)).statusCode());
+  }
+
+  @Test
+  @Order(13)
+  void adminEditPreservesStatusAndReturnsToAdminRooms() throws Exception {
+    var editPage = get(admin, "/account/edit?id=1");
+    assertEquals(200, editPage.statusCode(), editPage.body());
+    assertTrue(editPage.body().contains("/admin/rooms"), editPage.body());
+    var original = new RoomDao().find(1);
+    var fields = roomFields(admin);
+    fields.put("id", "1");
+    fields.put("title", original.title());
+    fields.put("description", original.description());
+    fields.put("address", original.address());
+    fields.put("districtId", "" + original.districtId());
+    fields.put("price", original.getPriceInput());
+    fields.put("area", original.getAreaInput());
+    fields.put("type", original.type());
+    var saved = post(admin, "/account/save", fields);
+    assertEquals(302, saved.statusCode());
+    assertTrue(saved.headers().firstValue("Location").orElse("").endsWith("/admin/rooms"));
+    assertEquals("APPROVED", new RoomDao().find(1).status());
+  }
+
+  @Test
+  @Order(14)
+  void paginationPastLastPageClampsToLastValidPage() throws Exception {
+    var clamped = get(guest, "/rooms?page=5");
+    assertEquals(200, clamped.statusCode(), clamped.body());
+    assertTrue(clamped.body().contains("Phòng có gác gần Đại học Bách khoa"), clamped.body());
+    assertFalse(clamped.body().contains("Chưa có phòng phù hợp"), clamped.body());
+  }
+
+  @Test
+  @Order(15)
+  void likeWildcardsAreEscapedAndAdminSearchCoversAddressOwnerPhone() throws Exception {
+    var pct = get(guest, "/rooms?q=%25");
+    assertEquals(200, pct.statusCode(), pct.body());
+    assertTrue(pct.body().contains("0 kết quả"), pct.body());
+    var under = get(guest, "/rooms?q=_");
+    assertEquals(200, under.statusCode(), under.body());
+    assertTrue(under.body().contains("0 kết quả"), under.body());
+
+    var byAddr =
+        get(
+            admin,
+            "/admin/rooms?q="
+                + URLEncoder.encode("Nguyễn Lương Bằng", java.nio.charset.StandardCharsets.UTF_8));
+    assertTrue(byAddr.body().contains("Phòng có gác gần Đại học Bách khoa"), byAddr.body());
+    var byOwner =
+        get(
+            admin,
+            "/admin/rooms?q="
+                + URLEncoder.encode("Người đăng An", java.nio.charset.StandardCharsets.UTF_8));
+    assertTrue(byOwner.body().contains("Phòng có gác gần Đại học Bách khoa"), byOwner.body());
+    var byPhone = get(admin, "/admin/users?q=0900000002");
+    assertTrue(byPhone.body().contains("an@trogan.local"), byPhone.body());
+  }
+
+  @Test
+  @Order(16)
+  void sessionCookieSetsHttpOnlyAndSameSiteLax() throws Exception {
+    var fresh = client();
+    var home = get(fresh, "/rooms");
+    String cookies = String.join("; ", home.headers().allValues("Set-Cookie"));
+    assertTrue(cookies.toLowerCase(Locale.ROOT).contains("httponly"), cookies);
+    assertTrue(cookies.toLowerCase(Locale.ROOT).contains("samesite=lax"), cookies);
+  }
+
+  @Test
+  @Order(17)
+  void cleanVariantCUsesLocalRoomPhotosAndNoDemoSlop() throws Exception {
+    var home = get(guest, "/rooms");
+    assertEquals(200, home.statusCode(), home.body());
+    assertTrue(home.body().contains("/assets/rooms/room-"), home.body());
+    assertFalse(home.body().contains("room.svg"), home.body());
+    assertFalse(home.body().contains("intro-note"), home.body());
+    assertFalse(home.body().contains("Bài tập lớn"), home.body());
+
+    var detail = get(guest, "/room?id=1");
+    assertEquals(200, detail.statusCode(), detail.body());
+    assertTrue(detail.body().contains("/assets/rooms/room-1.jpg"), detail.body());
+    assertFalse(detail.body().contains("tin mẫu phục vụ bài tập"), detail.body());
+    assertFalse(detail.body().contains("<span>Đã duyệt</span>"), detail.body());
+
+    assertEquals(200, get(guest, "/assets/rooms/room-1.jpg").statusCode());
   }
 }

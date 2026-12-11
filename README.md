@@ -59,9 +59,9 @@ Các tài khoản, số điện thoại, địa chỉ và tin đăng trong SQL l
 | Duyệt / từ chối / ẩn tin; tìm kiếm quản trị | — | — | Có |
 | Tìm tài khoản; khóa / mở; đổi USER / ADMIN | — | — | Có |
 
-Tin mới hoặc vừa sửa luôn về `PENDING`. Chỉ tin `APPROVED` thuộc tài khoản đang hoạt động mới hiện công khai. Tin đã cho thuê vẫn có thể xem, được ghi rõ “Đã cho thuê”. Admin không thể tự khóa / hạ quyền; giao dịch bảo vệ admin hoạt động cuối cùng. `GUEST` là trạng thái chưa đăng nhập, không phải bản ghi tài khoản.
+Tin mới hoặc tin do người dùng chỉnh sửa luôn về `PENDING`; quản trị viên chỉnh sửa trực tiếp từ trang quản trị giữ nguyên trạng thái duyệt hiện tại. Chỉ tin `APPROVED` thuộc tài khoản đang hoạt động mới hiện công khai và có thể lưu vào danh sách yêu thích. Tin đã cho thuê vẫn có thể xem, được ghi rõ “Đã cho thuê”. Admin không thể tự khóa / hạ quyền; giao dịch bảo vệ admin hoạt động cuối cùng. `GUEST` là trạng thái chưa đăng nhập, không phải bản ghi tài khoản.
 
-Không có thanh toán, bản đồ trực tuyến, chat, tải ảnh hoặc gửi email. Sơ đồ phòng là SVG minh họa, không phải ảnh phòng thật. Khu vực là nhóm tìm kiếm quen dùng trong bài tập, không dùng làm danh mục đơn vị hành chính pháp lý.
+Không có thanh toán, bản đồ trực tuyến, chat, tải ảnh từ người dùng hoặc gửi email. Các tin phòng sử dụng bộ ảnh thực tế lưu cục bộ tại `src/main/webapp/assets/rooms/`. Khu vực là nhóm tìm kiếm quen dùng trong bài tập, không dùng làm danh mục đơn vị hành chính pháp lý.
 
 ## Kiến trúc
 
@@ -87,9 +87,9 @@ Không tự nhận đây là sản phẩm production: cơ chế giảm thử m�
 mvn test
 ```
 
-10 ca kiểm thử tích hợp khởi động Tomcat/Jasper thật trên cổng ngẫu nhiên, dùng H2 chế độ MySQL trong bộ nhớ và chạy qua HTTP. Không cần hoặc tác động đến MySQL của bạn. Bộ SQL cũng được kiểm tra riêng trên MariaDB 10.4.
+22 ca kiểm thử tự động (17 kiểm thử tích hợp HTTP khởi động Tomcat/Jasper thật trên cổng ngẫu nhiên với H2 chế độ MySQL + 5 kiểm thử đơn vị thuần). Không cần hoặc tác động đến MySQL của bạn. Bộ SQL cũng được kiểm tra riêng trên MariaDB 10.4.
 
-Xem [phân công và phạm vi review](docs/REVIEW.md), [kịch bản demo](docs/DEMO.md), [kết quả kiểm tra](docs/VALIDATION.md) và [skill đã chọn](docs/SKILLS.md). Bản mô tả để nộp: `docs/TroGan_MoTaChucNang_PhanCong.docx`.
+Xem [phân công và phạm vi review](docs/REVIEW.md), [kịch bản demo](docs/DEMO.md), [kết quả kiểm tra](docs/VALIDATION.md) và [skill đã chọn](docs/SKILLS.md). Bản báo cáo mới nhất để nộp: `docs/BaoCao_CongNgheWeb_TroGan.docx`.
 
 Các PR dùng để review theo phạm vi được tạo với base riêng `review/base`; bản chạy hoàn chỉnh ở nhánh **main**. Đây là bản mã nguồn khởi đầu được hỗ trợ tạo bằng công cụ; phân công 1/3 là kế hoạch phụ trách và review, không xác nhận phần việc thực tế đã hoàn thành của từng người.
 
