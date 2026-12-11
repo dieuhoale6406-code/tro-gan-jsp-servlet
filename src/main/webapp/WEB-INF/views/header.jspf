@@ -1,0 +1,26 @@
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %><%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
+<fmt:setLocale value="vi_VN"/><c:set var="ctx" value="${pageContext.request.contextPath}"/>
+<!doctype html><html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title><c:out value="${pageTitle}" default="Trọ Gần"/> — Trọ Gần</title><link rel="stylesheet" href="${ctx}/assets/style.css"><script src="${ctx}/assets/app.js" defer></script></head><body>
+<a class="skip" href="#main">Đến nội dung chính</a>
+<header class="site-header">
+<div class="container nav"><a class="brand" href="${ctx}/rooms"><span class="brand-mark" aria-hidden="true">⌂</span> Trọ Gần<span class="brand-sub">Phòng phù hợp, gần bạn</span></a>
+<nav aria-label="Điều hướng chính"><a href="${ctx}/rooms">Tìm phòng</a>
+<c:choose>
+<c:when test="${not empty currentUser}"><a href="${ctx}/account/favorites">Đã lưu</a><a href="${ctx}/account/rooms">Tin của tôi</a>
+<c:if test="${currentUser.admin}"><a href="${ctx}/admin/rooms">Quản trị</a>
+</c:if><a class="button small" href="${ctx}/account/new">Đăng tin</a>
+<form action="${ctx}/logout" method="post" class="inline"><input type="hidden" name="csrf" value="${sessionScope.csrf}"><button class="link-button" type="submit">Đăng xuất</button>
+</form>
+</c:when>
+<c:otherwise><a href="${ctx}/login">Đăng nhập</a><a class="button small" href="${ctx}/register">Tạo tài khoản</a>
+</c:otherwise>
+</c:choose>
+</nav>
+</div>
+</header>
+<main id="main" class="container">
+<c:if test="${not empty flash}">
+<p class="notice" role="status"><c:out value="${flash}"/>
+</p>
+</c:if>

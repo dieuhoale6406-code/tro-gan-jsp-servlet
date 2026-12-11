@@ -1,0 +1,10 @@
+/target/
+/.runtime/
+/.m2/
+/.env
+*.log
+/.idea/
+*.iml
+/docs/rendered/
+__pycache__/
+*.py[cod]

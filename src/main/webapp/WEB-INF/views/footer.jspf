@@ -1,0 +1,5 @@
+</main>
+<footer class="site-footer">
+<div class="container"><strong>Trọ Gần</strong><span>Website tìm kiếm nhà trọ — Bài tập lớn JSP–Servlet MVC</span><a href="${ctx}/rooms">Về trang tìm phòng</a>
+</div>
+</footer></body></html>
