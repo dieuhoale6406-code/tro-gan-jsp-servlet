@@ -37,6 +37,12 @@ Mỗi người phụ trách **12 điểm công việc, tương đương 1/3 kh�
 
 Repo: https://github.com/dieuhoale6406-code/tro-gan-jsp-servlet
 
+| Người phụ trách | PR đọc phần thay đổi |
+|---|---|
+| Lê Thị Diệu Hòa | [PR #1 — Tìm kiếm, danh mục và giao diện](https://github.com/dieuhoale6406-code/tro-gan-jsp-servlet/pull/1) |
+| Võ Văn Hiếu | [PR #2 — Tài khoản, session và phân quyền](https://github.com/dieuhoale6406-code/tro-gan-jsp-servlet/pull/2) |
+| Văn Ngọc Như Ý | [PR #3 — CRUD tin, kiểm duyệt và SQL](https://github.com/dieuhoale6406-code/tro-gan-jsp-servlet/pull/3) |
+
 Ba PR draft là ba **lát cắt review** cùng trỏ vào `review/base`. Shared model và cấu hình nằm ở base. Mỗi PR chỉ đưa vào các file thuộc phạm vi chính của một người; các nhánh review không chạy độc lập vì có phụ thuộc chéo. Clone / checkout **main** để chạy và test toàn bộ, dùng tab Files changed của PR để đọc đúng phần. Không merge các PR này vào main vì main đã chứa đầy đủ mã. Sau review, ghi nhận sửa đổi thật bằng nhánh mới xuất phát từ main và PR mới về main.
 
 `RoomDao` nằm trong PR của Hòa vì là điểm vào dữ liệu danh mục; Như Ý vẫn review các phương thức ghi dữ liệu được liệt kê ở trên. `Validation` và `UserDao` nằm trong PR của Hiếu; Như Ý phối hợp rà soát validation phòng và quản lý quyền. Khối lượng được cân bằng theo phạm vi trách nhiệm 12 điểm, không theo việc file nằm ở PR nào.
