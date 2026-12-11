@@ -1,5 +1,5 @@
 name: Build and integration tests
-on: [push, pull_request]
+on: [push, pull_request, workflow_dispatch]
 jobs:
   verify:
     if: github.ref == 'refs/heads/main' || github.base_ref == 'main'
