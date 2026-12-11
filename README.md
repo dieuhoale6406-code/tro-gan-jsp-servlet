@@ -6,30 +6,35 @@ Lớp học phần: **24.Nh13**. Thành viên theo thứ tự MSSV: **Võ Văn H
 
 ## Chạy chương trình
 
-Yêu cầu: JDK 17+, Maven 3.9+, Tomcat **10.1.x**, MySQL 8.0+ hoặc MariaDB 10.4+. Dự án dùng `jakarta.servlet`, không chạy trực tiếp trên Tomcat 9 (`javax.servlet`).
+Yêu cầu: JDK 17+, Maven 3.9+, Tomcat **10.1.x** và XAMPP (MariaDB 10.4+). Dự án dùng `jakarta.servlet`, không chạy trực tiếp trên Tomcat 9 (`javax.servlet`).
 
-1. Tạo cơ sở dữ liệu bằng `database/tro_gan.sql`, import một lần vào máy local có MySQL/MariaDB. File tạo database `tro_gan`; không xóa dữ liệu hiện có. Ví dụ trong MySQL CLI:
+1. Trong XAMPP Control Panel, bật **Apache** và **MySQL**. Mở **http://localhost/phpmyadmin/**, chọn **Import**, chọn file `database/tro_gan.sql` rồi thực hiện nhập. File đã có lệnh tạo database `tro_gan`, bốn bảng và dữ liệu mẫu. Chỉ import một lần; nếu đã có đủ các bảng `users`, `districts`, `rooms`, `favorites` thì bỏ qua bước import.
 
-   ```sql
-   SOURCE D:/DUT/KY1NAM3/CNW/TroGan/database/tro_gan.sql;
-   CREATE USER 'trogan'@'localhost' IDENTIFIED BY 'ThayBangMatKhauCuaBan';
-   GRANT SELECT, INSERT, UPDATE, DELETE ON tro_gan.* TO 'trogan'@'localhost';
-   ```
+2. Ứng dụng đã cấu hình sẵn để dùng XAMPP local, **không cần tạo user riêng hoặc đặt biến môi trường**:
 
-2. Đặt biến môi trường trước khi khởi động Tomcat, trong cùng cửa sổ PowerShell:
+   | Thông số | Mặc định |
+   |---|---|
+   | Máy chủ | `localhost` |
+   | Cổng database | `3306` |
+   | Database | `tro_gan` |
+   | Tài khoản | `root` |
+   | Mật khẩu | Trống |
+
+   Apache của XAMPP phục vụ phpMyAdmin; website JSP–Servlet chạy trên Tomcat.
+
+3. Build và triển khai lên Tomcat:
 
    ```powershell
-   $env:DB_URL='jdbc:mysql://localhost:3306/tro_gan?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Ho_Chi_Minh'
-   $env:DB_USER='trogan'
-   $env:DB_PASSWORD='ThayBangMatKhauCuaBan'
    mvn clean package
    Copy-Item target/tro-gan.war C:/apache-tomcat-10.1.61/webapps/
    & C:/apache-tomcat-10.1.61/bin/catalina.bat run
    ```
 
-   Hoặc dùng `./build.ps1` nếu Maven của NetBeans đã được cài. Nếu Tomcat đang chạy, dừng và khởi động lại để nhận biến môi trường; không chạy hai server cùng cổng. Đường dẫn Tomcat trong ví dụ cần đổi theo máy.
+   Hoặc chạy `./build.ps1` nếu dùng Maven của NetBeans. Nếu Tomcat đang chạy, dừng trước khi thay WAR rồi khởi động lại; không chạy hai server cùng cổng. Đường dẫn Tomcat trong ví dụ cần đổi theo máy.
 
-3. Truy cập **http://localhost:8080/tro-gan/**. NetBeans/Eclipse có thể import `pom.xml` như Maven Web Application.
+4. Truy cập **http://localhost:8080/tro-gan/**. NetBeans/Eclipse có thể import `pom.xml` như Maven Web Application.
+
+Nếu máy đã đổi cổng database hoặc đặt mật khẩu cho `root`, sửa các giá trị mặc định trong `src/main/java/vn/trogan/config/Database.java` rồi build lại. Các tùy chọn `DB_URL`, `DB_USER`, `DB_PASSWORD` vẫn có thể ghi đè cấu hình khi cần; hãy bỏ cấu hình ghi đè cũ trong IDE/Tomcat nếu muốn dùng mặc định XAMPP.
 
 ## Tài khoản dữ liệu mẫu
 

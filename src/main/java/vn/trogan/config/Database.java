@@ -21,7 +21,7 @@ public final class Database {
         setting(
             "DB_URL",
             "jdbc:mysql://localhost:3306/tro_gan?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Ho_Chi_Minh"),
-        setting("DB_USER", "trogan"),
+        setting("DB_USER", "root"),
         setting("DB_PASSWORD", ""));
   }
 }
